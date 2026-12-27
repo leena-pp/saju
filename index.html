@@ -226,6 +226,12 @@ tr.now td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;margin:10px 0 0}
 .kv dt{font-weight:700;color:var(--ink2);white-space:nowrap}
 .kv dd{margin:0}
+.kv dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){               /* 좁은 화면: 제목은 줄바꿈, 라벨은 설명 위로 */
+  .rule-h h2{font-size:21px;line-height:1.35;white-space:normal;word-break:keep-all;min-width:0}
+  .kv{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kv dd + dt{margin-top:8px}
+}
 ul.tight{margin:.4em 0 .8em;padding-left:1.15em}
 ul.tight li{margin-bottom:.3em}
 
@@ -2419,4 +2425,4 @@ function fallback(t,done){
 </script>
 </body>
 </html>
-<!-- build e357a6d -->
+<!-- build 27d5685 -->
